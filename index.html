@@ -1,0 +1,802 @@
+<!-- ... existing code ... -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>1등 당첨 장정미 - 모바일 로또 ROI 가계부</title>
+
+    <!-- PWA & Mobile Native Fullscreen Meta Tags -->
+    <meta name="theme-color" content="#070B14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="1등 당첨 장정미">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Dynamic App Icon (Gold/Navy Trophy SVG) & PWA Manifest injected via Script -->
+    <link id="apple-touch-icon" rel="apple-touch-icon" href="">
+    <link id="pwa-manifest" rel="manifest" href="">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+<!-- ... existing code ... -->
+    <style>
+        /* Custom Scrollbar & Lotto Ball Aesthetics */
+        body {
+            background-color: #04070D;
+            color: #F8FAFC;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+            user-select: none;
+        }
+
+        /* Safe Area Padding for iOS Notch & Home Indicator */
+        .safe-top {
+            padding-top: max(0.875rem, env(safe-area-inset-top));
+        }
+        .safe-bottom {
+            padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+        }
+
+        /* Standard Korean Lotto 6/45 Ball Colors */
+<!-- ... existing code ... -->
+</head>
+<body class="min-h-screen flex justify-center bg-[#04070D] selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- Smartphone Native App Shell (Max 430px centered on desktop, 100vw fullscreen on mobile) -->
+    <div id="app-shell" class="w-full max-w-[430px] min-h-screen bg-navy-900 sm:border-x sm:border-slate-800/90 flex flex-col relative shadow-[0_0_50px_rgba(0,0,0,0.85)] overflow-x-hidden">
+        
+        <!-- Mobile Splash Screen Overlay (Fades out smoothly on boot) -->
+        <div id="mobile-splash" class="fixed inset-0 z-50 flex justify-center bg-[#04070D] transition-opacity duration-500">
+            <div class="w-full max-w-[430px] h-full bg-gradient-to-b from-navy-900 via-navy-950 to-navy-900 flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-gold-400 via-amber-500 to-amber-700 flex items-center justify-center shadow-2xl shadow-amber-500/30 mb-5 animate-bounce">
+                    <svg class="w-11 h-11 text-navy-950" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                    </svg>
+                </div>
+                <span class="text-[11px] font-bold tracking-widest uppercase text-gold-400 mb-1">LOTTO ROI PORTFOLIO</span>
+                <h1 class="text-2xl font-extrabold text-white tracking-tight">1등 당첨 장정미</h1>
+                <p class="text-xs text-slate-400 mt-2">내 로또 투자 수익률(ROI)을 스마트하게 기록하세요</p>
+                <div class="mt-8 w-36 h-1 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-gold-400 to-emerald-400 w-full animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Mobile App Bar -->
+        <header class="sticky top-0 z-30 bg-navy-900/95 backdrop-blur-md border-b border-slate-800/90 px-4 pb-3 safe-top flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                    <svg class="w-5 h-5 text-navy-950" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-[15px] font-extrabold tracking-tight text-white flex items-center gap-1.5">
+                        1등 당첨 장정미
+                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">APP</span>
+                    </h1>
+                    <p class="text-[10px] text-slate-400">구매 금액 대비 실제 당첨 수익률(ROI)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button onclick="openInstallGuideModal()" class="px-2.5 py-2 rounded-xl bg-gold-500/15 hover:bg-gold-500/25 active:scale-95 transition text-[11px] font-bold text-gold-400 border border-gold-500/35 flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>폰 설치</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- PWA Install Prompt Banner (Dismissible) -->
+        <div id="pwa-install-banner" class="mx-4 mt-3 bg-gradient-to-r from-slate-800/95 to-navy-800 border border-gold-500/30 rounded-2xl p-3 flex items-center justify-between gap-2.5 shadow-lg">
+            <div class="flex items-center gap-2.5">
+                <span class="text-lg">📲</span>
+                <div>
+                    <p class="text-xs font-bold text-white">내 스마트폰 홈 화면에 앱으로 추가</p>
+                    <p class="text-[10px] text-slate-400">스토어 없이 1초 만에 전체화면 앱 실행</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+                <button onclick="openInstallGuideModal()" class="px-2.5 py-1.5 rounded-xl bg-gold-500 text-navy-950 font-extrabold text-[11px] active:scale-95 transition">방법 보기</button>
+                <button onclick="document.getElementById('pwa-install-banner').classList.add('hidden')" class="p-1 text-slate-400 hover:text-white text-sm">&times;</button>
+            </div>
+        </div>
+
+        <!-- Toast / Notification Banner -->
+        <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 w-[90%] max-w-[390px]">
+            <div id="toast-content" class="bg-slate-800/95 backdrop-blur-md border border-gold-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-medium">
+                <span id="toast-icon" class="text-base">✅</span>
+                <span id="toast-message">알림 메시지</span>
+            </div>
+        </div>
+
+        <!-- Main Scrollable Content Area -->
+        <main class="flex-1 px-4 pt-3.5 pb-28 space-y-4 overflow-y-auto">
+<!-- ... existing code ... -->
+                    <!-- Primary ROI Hero Metric -->
+                    <div class="bg-navy-950/85 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-slate-400 mb-1">누적 실수익률 (ROI)</p>
+                                <div class="flex items-baseline gap-2">
+                                    <span id="home-roi-rate" class="text-3xl font-extrabold tracking-tight text-emerald-400">+0.0%</span>
+                                    <span id="home-roi-badge" class="text-[11px] px-2 py-0.5 rounded-md font-semibold bg-emerald-500/15 text-emerald-400">수익 구간</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-xs text-slate-400 mb-1">순수익 (당첨-구매)</p>
+                                <p id="home-net-profit" class="text-lg font-bold text-white">0원</p>
+                            </div>
+                        </div>
+
+                        <!-- Break-even / Recovery Gauge Bar -->
+                        <div class="pt-1 border-t border-slate-800/80">
+                            <div class="flex items-center justify-between text-[11px] mb-1.5">
+                                <span class="text-slate-400">원금 회수(손익분기) 달성률</span>
+                                <span id="home-breakeven-text" class="font-bold text-gold-400">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="home-breakeven-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Sub KPI Grid -->
+<!-- ... existing code ... -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">당첨 결과</label>
+                                <select id="input-rank" onchange="syncPrizeFromRank()" class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-gold-500">
+                                    <option value="낙첨">낙첨 (0원)</option>
+                                    <option value="5등">5등 (5,000원)</option>
+                                    <option value="4등">4등 (50,000원)</option>
+                                    <option value="3등">3등 (직접/평균 입력)</option>
+                                    <option value="2등">2등 (직접/평균 입력)</option>
+                                    <option value="1등">1등 (직접/평균 입력)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">실수령 당첨금 (원)</label>
+                                <input type="number" id="input-prize" value="0" min="0" step="100" required
+                                    class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-sm font-bold text-gold-400 focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">구매처 / 메모 (선택)</label>
+                            <input type="text" id="input-memo" placeholder="예: 역전명당 반자동, 꿈자리 번호 등"
+                                class="w-full bg-navy-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-500">
+                        </div>
+
+                        <button type="submit" id="submit-record-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 active:scale-95 transition">
+                            가계부에 저장 및 수익률 반영
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Data Backup & Restore Card (JSON Export / Import) -->
+                <div class="bg-navy-800/80 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-bold text-slate-200">내 가계부 데이터 백업/복원</p>
+                        <p class="text-[10px] text-slate-400">기기 변경 시 JSON 파일로 안전하게 이동</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="exportRecordsJson()" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-gold-400 active:scale-95 transition">
+                            내보내기
+                        </button>
+                        <label class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-emerald-400 active:scale-95 transition cursor-pointer">
+                            불러오기
+                            <input type="file" accept=".json" onchange="importRecordsJson(event)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Detailed History List -->
+                <div class="space-y-2.5">
+<!-- ... existing code ... -->
+                    <div id="generated-list" class="space-y-2">
+                        <!-- Generated rows rendered by JS -->
+                    </div>
+                    <button onclick="registerAllGeneratedCombos()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md active:scale-95 transition">
+                        📦 생성된 전체 조합 한 번에 구매 등록하기
+                    </button>
+                </div>
+            </section>
+<!-- ... existing code ... -->
+                <!-- QR Receipt Scan Simulator Card -->
+                <div class="bg-navy-800 border border-slate-700/80 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-xl shrink-0">
+                            📷
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">동행복권 용지 QR 스캔 (카메라 & 데모)</h3>
+                            <p class="text-[11px] text-slate-400">실제 스마트폰 카메라를 켜거나 샘플 영수증 스캔으로 당첨 결과를 즉시 가계부에 반영합니다.</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuickQrModal()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-700 border border-gold-500/40 text-gold-400 font-bold text-xs active:scale-95 transition">
+                        QR 스캐너 실행하기
+                    </button>
+                </div>
+
+                <!-- Legal & Responsible Gaming Notice -->
+<!-- ... existing code ... -->
+        </main>
+
+        <!-- Bottom Fixed Navigation Bar (Mobile App Style, Max 430px) -->
+        <nav class="fixed bottom-0 w-full max-w-[430px] bg-navy-900/95 backdrop-blur-lg border-t border-slate-800 px-2 pt-2 safe-bottom z-30">
+            <div class="grid grid-cols-4 gap-1">
+                <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-gold-400 bg-slate-800/70 active:scale-95 transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span class="text-[11px] font-bold">홈</span>
+                </button>
+
+                <button onclick="switchTab('ledger')" data-tab="ledger" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-slate-200 active:scale-95 transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <span class="text-[11px] font-semibold">가계부</span>
+                </button>
+
+                <button onclick="switchTab('generator')" data-tab="generator" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-slate-200 active:scale-95 transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                    <span class="text-[11px] font-semibold">번호생성</span>
+                </button>
+
+                <button onclick="switchTab('sim')" data-tab="sim" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-slate-200 active:scale-95 transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                    </svg>
+                    <span class="text-[11px] font-semibold">시뮬·QR</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PWA INSTALL GUIDE MODAL (iOS & Android)                   -->
+    <!-- ========================================================= -->
+    <div id="install-guide-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+        <div class="bg-navy-800 border border-slate-700 rounded-3xl w-full max-w-[400px] p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">📱</span>
+                    <h3 class="text-base font-extrabold text-white">내 스마트폰에 앱으로 설치하기</h3>
+                </div>
+                <button onclick="closeInstallGuideModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">&times;</button>
+            </div>
+
+            <!-- Native Install Button (Shown if browser fires beforeinstallprompt) -->
+            <div id="native-install-wrapper" class="hidden">
+                <button onclick="triggerNativePwaInstall()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-gold-500 to-amber-600 text-navy-950 font-extrabold text-sm shadow-lg active:scale-95 transition">
+                    ⚡ 지금 바로 홈 화면에 앱 설치하기
+                </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <!-- Android Chrome Guide -->
+                <div class="bg-navy-950/90 border border-slate-800 rounded-2xl p-3.5 space-y-1.5">
+                    <p class="font-bold text-emerald-400 flex items-center gap-1.5">
+                        <span>🤖</span> 갤럭시 / 안드로이드 (Chrome, 삼성 인터넷)
+                    </p>
+                    <ol class="list-decimal list-inside text-slate-300 space-y-1 leading-relaxed">
+                        <li>브라우저 우측 상단(또는 하단) <strong class="text-white">메뉴(⋮ 또는 ≡)</strong> 터치</li>
+                        <li><strong class="text-gold-400">[홈 화면에 추가]</strong> 또는 <strong class="text-gold-400">[앱 설치]</strong> 선택</li>
+                        <li>바탕화면에 생성된 <strong class="text-white">'1등 당첨 장정미'</strong> 아이콘으로 실행</li>
+                    </ol>
+                </div>
+
+                <!-- iOS Safari Guide -->
+                <div class="bg-navy-950/90 border border-slate-800 rounded-2xl p-3.5 space-y-1.5">
+                    <p class="font-bold text-sky-400 flex items-center gap-1.5">
+                        <span>🍎</span> 아이폰 / iOS (Safari 브라우저)
+                    </p>
+                    <ol class="list-decimal list-inside text-slate-300 space-y-1 leading-relaxed">
+                        <li>Safari 하단 중앙의 <strong class="text-white">공유 버튼(□↑)</strong> 터치</li>
+                        <li>아래로 스크롤하여 <strong class="text-gold-400">[홈 화면에 추가]</strong> 선택</li>
+                        <li>우측 상단 <strong class="text-white">[추가]</strong>를 누르면 전체화면 앱으로 설치 완료</li>
+                    </ol>
+                </div>
+            </div>
+
+            <button onclick="closeInstallGuideModal()" class="w-full py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition">
+                확인했습니다
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- QR SCANNER SIMULATOR & CAMERA MODAL                       -->
+    <!-- ========================================================= -->
+    <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-navy-800 border border-slate-700 rounded-3xl w-full max-w-[390px] p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <span class="text-gold-400">📷</span> QR 영수증 스캐너
+                </h3>
+                <button onclick="closeQuickQrModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">&times;</button>
+            </div>
+
+            <!-- Live Camera Preview or Fallback Viewfinder -->
+            <div class="relative bg-navy-950 border-2 border-dashed border-gold-500/60 rounded-2xl p-4 flex flex-col items-center justify-center text-center space-y-2 overflow-hidden min-h-[190px]">
+                <video id="qr-camera-video" class="hidden w-full h-44 object-cover rounded-xl" playsinline autoplay muted></video>
+                <div id="qr-placeholder-box" class="flex flex-col items-center space-y-2">
+                    <div class="w-24 h-24 rounded-xl bg-white p-2 flex items-center justify-center shadow-inner">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-navy-950 fill-current">
+                            <rect x="10" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="6"/>
+                            <rect x="17" y="17" width="11" height="11"/>
+                            <rect x="65" y="10" width="25" height="25" fill="none" stroke="currentColor" stroke-width="6"/>
+                            <rect x="72" y="17" width="11" height="11"/>
+                            <rect x="10" y="65" width="25" height="25" fill="none" stroke="currentColor" stroke-width="6"/>
+                            <rect x="17" y="72" width="11" height="11"/>
+                            <rect x="45" y="12" width="8" height="8"/>
+                            <rect x="45" y="28" width="8" height="16"/>
+                            <rect x="12" y="45" width="16" height="8"/>
+                            <rect x="36" y="48" width="12" height="12"/>
+                            <rect x="56" y="45" width="10" height="8"/>
+                            <rect x="75" y="45" width="14" height="14"/>
+                            <rect x="46" y="68" width="14" height="8"/>
+                            <rect x="68" y="68" width="8" height="20"/>
+                            <rect x="82" y="76" width="8" height="12"/>
+                        </svg>
+                    </div>
+                    <button type="button" onclick="startRealCameraPreview()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-gold-400 border border-slate-700">
+                        🎥 스마트폰 후면 카메라 켜기
+                    </button>
+                </div>
+                <p id="qr-status-text" class="text-[11px] text-slate-300 font-medium">카메라를 비추거나 아래 샘플 영수증을 스캔하세요</p>
+            </div>
+
+            <div class="space-y-2">
+                <button onclick="simulateQrReceiptScan('win4')" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-left flex items-center justify-between active:scale-95 transition">
+                    <div>
+                        <p class="text-xs font-bold text-emerald-400">샘플 A: 1252회차 4등 당첨 용지</p>
+                        <p class="text-[11px] text-slate-400">5게임 구매(5,000원) → 당첨금 50,000원</p>
+                    </div>
+                    <span class="text-xs font-bold text-white bg-emerald-600 px-2.5 py-1 rounded-lg">스캔</span>
+                </button>
+
+                <button onclick="simulateQrReceiptScan('lose')" class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-700/70 border border-slate-700 text-left flex items-center justify-between active:scale-95 transition">
+                    <div>
+                        <p class="text-xs font-bold text-slate-200">샘플 B: 1252회차 일반 자동 용지</p>
+                        <p class="text-[11px] text-slate-400">5게임 구매(5,000원) → 낙첨 (0원)</p>
+                    </div>
+                    <span class="text-xs font-bold text-gold-400 bg-slate-800 px-2.5 py-1 rounded-lg">스캔</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION LOGIC (VANILLA JS + CHART.JS + PWA MANIFEST)   -->
+    <!-- ========================================================= -->
+    <script>
+        // Storage Key
+        const STORAGE_KEY = 'jangjeongmi_lotto_roi_records_v1';
+
+        // Latest Reference Draw (1252회차)
+        const LATEST_DRAW = {
+            round: 1252,
+            date: '2026.11.28',
+            numbers: [4, 13, 22, 29, 36, 44],
+            bonus: 18
+        };
+
+        // Initial Realistic Sample Data for Persona (ROI Tracker)
+        const DEFAULT_SAMPLE_RECORDS = [
+            { id: 'rec-101', round: 1246, method: '자동', games: 5, cost: 5000, numbers: [3, 14, 22, 27, 35, 41], rank: '낙첨', prize: 0, memo: '직장 근처 편의점', date: '2026-10-17' },
+            { id: 'rec-102', round: 1247, method: '반자동', games: 5, cost: 5000, numbers: [7, 13, 19, 28, 33, 44], rank: '5등', prize: 5000, memo: '고정수 13, 44 포함', date: '2026-10-24' },
+            { id: 'rec-103', round: 1248, method: '자동', games: 10, cost: 10000, numbers: [2, 11, 24, 31, 38, 45], rank: '낙첨', prize: 0, memo: '주말 2장 구매', date: '2026-10-31' },
+            { id: 'rec-104', round: 1249, method: '수동', games: 5, cost: 5000, numbers: [4, 13, 21, 29, 36, 42], rank: '4등', prize: 50000, memo: '생일 조합 수동', date: '2026-11-07' },
+            { id: 'rec-105', round: 1250, method: '자동', games: 5, cost: 5000, numbers: [9, 15, 23, 30, 39, 43], rank: '낙첨', prize: 0, memo: '', date: '2026-11-14' },
+            { id: 'rec-106', round: 1251, method: '반자동', games: 5, cost: 5000, numbers: [4, 12, 22, 29, 37, 44], rank: '5등', prize: 5000, memo: '장정미 필터 추천', date: '2026-11-21' },
+            { id: 'rec-107', round: 1252, method: '반자동', games: 5, cost: 5000, numbers: [4, 13, 22, 29, 31, 44], rank: '3등', prize: 1420000, memo: '역전 명당 3등 당첨!', date: '2026-11-28' }
+        ];
+
+        // App State
+        let records = [];
+        let roiChartInstance = null;
+        let fixedNumbers = new Set();
+        let excludedNumbers = new Set();
+        let lastGeneratedCombos = [];
+        let deferredInstallPrompt = null;
+        let activeCameraStream = null;
+
+        // ---------------------------------------------------------
+        // 0. Dynamic PWA Manifest & Gold/Navy Trophy App Icon Setup
+        // ---------------------------------------------------------
+        function setupPwaManifestAndIcon() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0B1120"/>
+                        <stop offset="100%" stop-color="#1E293B"/>
+                    </linearGradient>
+                    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FDE047"/>
+                        <stop offset="50%" stop-color="#F59E0B"/>
+                        <stop offset="100%" stop-color="#B45309"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+                <circle cx="256" cy="256" r="210" fill="none" stroke="url(#gold)" stroke-width="10" stroke-opacity="0.35"/>
+                <path fill="url(#gold)" d="M368 128h-32V96H176v32h-32c-17.6 0-32 14.4-32 32v16c0 40.8 30.7 74.1 70.2 79 10.1 24 31.7 42.1 57.8 47.4V352h-64v32h160v-32h-64v-49.6c26.1-5.3 47.7-23.4 57.8-47.4 39.5-4.9 70.2-38.2 70.2-79v-16c0-17.6-14.4-32-32-32zm-224 48v-16h32v61.1c-18.6-6.7-32-24.3-32-45.1zm224 0c0 20.8-13.4 38.4-32 45.1V160h32v16z"/>
+                <text x="256" y="452" text-anchor="middle" fill="#FBBF24" font-family="sans-serif" font-weight="800" font-size="44">1등 장정미</text>
+            </svg>`;
+
+            const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+            const appleIcon = document.getElementById('apple-touch-icon');
+            if (appleIcon) appleIcon.href = iconDataUri;
+
+            const manifestObj = {
+                name: '1등 당첨 장정미 - 로또 수익률 가계부',
+                short_name: '1등 당첨 장정미',
+                description: '구매 금액 대비 실제 당첨 수익률(ROI)을 기록하고 분석하는 모바일 로또 가계부 앱',
+                start_url: '.',
+                display: 'standalone',
+                orientation: 'portrait',
+                background_color: '#070B14',
+                theme_color: '#070B14',
+                icons: [
+                    { src: iconDataUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+                    { src: iconDataUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                ]
+            };
+
+            const manifestDataUri = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
+            const manifestLink = document.getElementById('pwa-manifest');
+            if (manifestLink) manifestLink.href = manifestDataUri;
+        }
+
+        // Listen for Android/Chrome native PWA install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const nativeWrapper = document.getElementById('native-install-wrapper');
+            if (nativeWrapper) nativeWrapper.classList.remove('hidden');
+        });
+
+        async function triggerNativePwaInstall() {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const { outcome } = await deferredInstallPrompt.userChoice;
+            if (outcome === 'accepted') {
+                showToast('홈 화면에 앱 설치가 완료되었습니다!', '🎉');
+                closeInstallGuideModal();
+            }
+            deferredInstallPrompt = null;
+        }
+
+        function openInstallGuideModal() {
+            document.getElementById('install-guide-modal').classList.remove('hidden');
+        }
+
+        function closeInstallGuideModal() {
+            document.getElementById('install-guide-modal').classList.add('hidden');
+        }
+
+        // ---------------------------------------------------------
+        // 1. Initialization & Data Persistence
+        // ---------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            setupPwaManifestAndIcon();
+            loadRecords();
+            renderLatestDrawBanner();
+            initNumberPickerGrid();
+            refreshAllViews();
+
+            // Dismiss Mobile Splash Screen smoothly
+            setTimeout(() => {
+                const splash = document.getElementById('mobile-splash');
+                if (splash) {
+                    splash.classList.add('opacity-0', 'pointer-events-none');
+                    setTimeout(() => splash.remove(), 500);
+                }
+            }, 650);
+        });
+// ... existing code ...
+            document.getElementById('home-total-spent').textContent = formatKRW(metrics.totalSpent);
+            document.getElementById('home-total-won').textContent = formatKRW(metrics.totalWon);
+            document.getElementById('home-total-games').textContent = `${metrics.totalGames.toLocaleString()}게임`;
+            document.getElementById('home-win-count').textContent = `${metrics.winCount}회 (${metrics.winRate.toFixed(0)}%)`;
+
+            // Update Break-even / Recovery Progress Bar (0% to 100%+)
+            const recoveryPct = metrics.totalSpent > 0 ? Math.min(100, (metrics.totalWon / metrics.totalSpent) * 100) : 0;
+            const actualRecoveryPct = metrics.totalSpent > 0 ? ((metrics.totalWon / metrics.totalSpent) * 100).toFixed(0) : 0;
+            const beText = document.getElementById('home-breakeven-text');
+            const beBar = document.getElementById('home-breakeven-bar');
+            if (beText && beBar) {
+                beText.textContent = Number(actualRecoveryPct) >= 100 ? `100% 초과 달성 (${actualRecoveryPct}%)` : `${actualRecoveryPct}% 회수`;
+                beBar.style.width = `${recoveryPct}%`;
+            }
+
+            // Chart Pill
+// ... existing code ...
+                return `
+                <div class="bg-navy-800 border ${isWin ? 'border-emerald-500/40' : 'border-slate-800'} rounded-2xl p-3.5 space-y-2.5 shadow-md">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-white">${rec.round}회차</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700">${rec.method} · ${rec.games}게임</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${isWin ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-900 text-slate-400'}">
+                                ${rec.rank}
+                            </span>
+                            ${showActions ? `
+                                <button onclick="editRecord('${rec.id}')" class="text-[11px] text-slate-400 hover:text-gold-400 px-1.5 py-0.5">수정</button>
+                                <button onclick="deleteRecord('${rec.id}')" class="text-[11px] text-slate-500 hover:text-rose-400 px-1.5 py-0.5">삭제</button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1">
+                            ${ballsHtml}
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-bold ${isWin ? 'text-gold-400' : 'text-slate-400'}">
+                                ${isWin ? '+' + formatKRW(rec.prize) : '0원'}
+                            </p>
+                            <p class="text-[10px] ${itemNet >= 0 ? 'text-emerald-400' : 'text-slate-500'}">
+                                구매 ${formatKRW(rec.cost)} (${itemNet >= 0 ? '+' : ''}${itemRoi}%)
+                            </p>
+                        </div>
+                    </div>
+                    ${rec.memo ? `<p class="text-[11px] text-slate-400 bg-navy-950/70 px-2.5 py-1 rounded-lg border border-slate-800/80">📝 ${rec.memo}</p>` : ''}
+                </div>`;
+            }).join('');
+        }
+// ... existing code ...
+        function handleSaveRecord(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-record-id').value;
+            const round = Number(document.getElementById('input-round').value);
+            const method = document.getElementById('input-method').value;
+            const games = Number(document.getElementById('input-games').value);
+            const cost = Number(document.getElementById('input-cost').value);
+            const rank = document.getElementById('input-rank').value;
+            const prize = Number(document.getElementById('input-prize').value);
+            const memo = (document.getElementById('input-memo').value || '').trim();
+
+            const numInputs = Array.from(document.querySelectorAll('.num-input'));
+            const numbers = numInputs.map(inp => Number(inp.value));
+
+            // Validate unique 1~45 numbers
+            const uniqueSet = new Set(numbers);
+            if (uniqueSet.size !== 6 || numbers.some(n => n < 1 || n > 45 || isNaN(n))) {
+                showToast('1~45 사이의 중복되지 않는 숫자 6개를 입력해주세요.', '⚠️');
+                return;
+            }
+            numbers.sort((a, b) => a - b);
+
+            if (editId) {
+                const idx = records.findIndex(r => r.id === editId);
+                if (idx !== -1) {
+                    records[idx] = { ...records[idx], round, method, games, cost, numbers, rank, prize, memo };
+                    showToast(`${round}회차 내역이 수정되었습니다.`, '✏️');
+                }
+            } else {
+                const newRec = {
+                    id: 'rec-' + Date.now(),
+                    round,
+                    method,
+                    games,
+                    cost,
+                    numbers,
+                    rank,
+                    prize,
+                    memo,
+                    date: new Date().toISOString().slice(0, 10)
+                };
+                records.push(newRec);
+                showToast(`${round}회차 내역이 가계부에 기록되었습니다!`, '💰');
+            }
+
+            saveRecords();
+            resetLedgerForm();
+            refreshAllViews();
+        }
+
+        function editRecord(id) {
+            const rec = records.find(r => r.id === id);
+            if (!rec) return;
+
+            document.getElementById('edit-record-id').value = rec.id;
+            document.getElementById('input-round').value = rec.round;
+            document.getElementById('input-method').value = rec.method;
+            document.getElementById('input-games').value = rec.games;
+            document.getElementById('input-cost').value = rec.cost;
+            document.getElementById('input-rank').value = rec.rank;
+            document.getElementById('input-prize').value = rec.prize;
+            document.getElementById('input-memo').value = rec.memo || '';
+
+            const inputs = document.querySelectorAll('.num-input');
+            rec.numbers.forEach((n, idx) => {
+                if (inputs[idx]) inputs[idx].value = n;
+            });
+
+            document.getElementById('form-title').innerHTML = `<span>✏️</span> <span>${rec.round}회차 내역 수정 중</span>`;
+            document.getElementById('submit-record-btn').textContent = '수정 내용 저장하기';
+            document.getElementById('ledger-form-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteRecord(id) {
+            records = records.filter(r => r.id !== id);
+            saveRecords();
+            refreshAllViews();
+            showToast('선택한 내역이 삭제되었습니다.', '🗑️');
+        }
+
+        function resetLedgerForm() {
+            document.getElementById('edit-record-id').value = '';
+            document.getElementById('input-round').value = LATEST_DRAW.round + 1;
+            document.getElementById('input-method').value = '자동';
+            document.getElementById('input-games').value = 5;
+            document.getElementById('input-cost').value = 5000;
+            document.getElementById('input-rank').value = '낙첨';
+            document.getElementById('input-prize').value = 0;
+            document.getElementById('input-memo').value = '';
+            document.querySelectorAll('.num-input').forEach(inp => inp.value = '');
+            document.getElementById('form-title').innerHTML = `<span>➕</span> <span>새 구매·당첨 내역 기록하기</span>`;
+            document.getElementById('submit-record-btn').textContent = '가계부에 저장 및 수익률 반영';
+        }
+
+        // JSON Backup & Restore
+        function exportRecordsJson() {
+            try {
+                const dataStr = JSON.stringify(records, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `1등당첨장정미_가계부백업_${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('가계부 JSON 백업 파일이 다운로드되었습니다.', '💾');
+            } catch (err) {
+                showToast('백업 파일 생성 중 오류가 발생했습니다.', '⚠️');
+            }
+        }
+
+        function importRecordsJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (Array.isArray(imported)) {
+                        records = imported;
+                        saveRecords();
+                        refreshAllViews();
+                        showToast(`총 ${records.length}건의 가계부 데이터를 복원했습니다!`, '✅');
+                    } else {
+                        showToast('올바른 백업 파일 형식이 아닙니다.', '⚠️');
+                    }
+                } catch (err) {
+                    showToast('JSON 파일을 읽는 데 실패했습니다.', '⚠️');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+// ... existing code ...
+        function quickRegisterCombo(index) {
+            const combo = lastGeneratedCombos[index];
+            if (!combo) return;
+
+            const newRec = {
+                id: 'rec-' + Date.now(),
+                round: LATEST_DRAW.round + 1,
+                method: fixedNumbers.size > 0 ? '반자동' : '자동',
+                games: 1,
+                cost: 1000,
+                numbers: [...combo],
+                rank: '낙첨',
+                prize: 0,
+                memo: '스마트 번호 생성기 등록',
+                date: new Date().toISOString().slice(0, 10)
+            };
+
+            records.push(newRec);
+            saveRecords();
+            refreshAllViews();
+            showToast(`${LATEST_DRAW.round + 1}회차 구매 내역(1,000원)에 자동 등록되었습니다!`, '✅');
+        }
+
+        function registerAllGeneratedCombos() {
+            if (!lastGeneratedCombos.length) return;
+            const totalCost = lastGeneratedCombos.length * 1000;
+            const newRec = {
+                id: 'rec-' + Date.now(),
+                round: LATEST_DRAW.round + 1,
+                method: fixedNumbers.size > 0 ? '반자동' : '자동',
+                games: lastGeneratedCombos.length,
+                cost: totalCost,
+                numbers: [...lastGeneratedCombos[0]],
+                rank: '낙첨',
+                prize: 0,
+                memo: `스마트 번호생성기 ${lastGeneratedCombos.length}게임 묶음 등록`,
+                date: new Date().toISOString().slice(0, 10)
+            };
+            records.push(newRec);
+            saveRecords();
+            refreshAllViews();
+            showToast(`${LATEST_DRAW.round + 1}회차 ${lastGeneratedCombos.length}게임(${formatKRW(totalCost)})이 등록되었습니다!`, '📦');
+        }
+// ... existing code ...
+        // QR Modal Controls & Real Mobile Camera Preview
+        function openQuickQrModal() {
+            document.getElementById('qr-modal').classList.remove('hidden');
+        }
+
+        function closeQuickQrModal() {
+            stopCameraPreview();
+            document.getElementById('qr-modal').classList.add('hidden');
+        }
+
+        async function startRealCameraPreview() {
+            const video = document.getElementById('qr-camera-video');
+            const placeholder = document.getElementById('qr-placeholder-box');
+            const statusText = document.getElementById('qr-status-text');
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast('현재 브라우저 환경에서는 카메라 접근이 제한됩니다. 아래 샘플 스캔을 이용해주세요.', 'ℹ️');
+                return;
+            }
+
+            try {
+                activeCameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'environment' }
+                });
+                video.srcObject = activeCameraStream;
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                statusText.textContent = '동행복권 용지 상단 QR코드를 화면 중앙에 맞춰주세요';
+            } catch (err) {
+                showToast('카메라 권한이 거부되었거나 사용할 수 없습니다. 샘플 스캔 버튼을 눌러보세요.', '⚠️');
+            }
+        }
+
+        function stopCameraPreview() {
+            if (activeCameraStream) {
+                activeCameraStream.getTracks().forEach(track => track.stop());
+                activeCameraStream = null;
+            }
+            const video = document.getElementById('qr-camera-video');
+            const placeholder = document.getElementById('qr-placeholder-box');
+            if (video) video.classList.add('hidden');
+            if (placeholder) placeholder.classList.remove('hidden');
+        }
+
+        function simulateQrReceiptScan(type) {
+            const isWin = type === 'win4';
+            const scannedRec = {
+                id: 'rec-' + Date.now(),
+                round: LATEST_DRAW.round,
+                method: isWin ? '반자동' : '자동',
+                games: 5,
+                cost: 5000,
+                numbers: isWin ? [4, 13, 22, 29, 31, 40] : generateRandomSix(),
+                rank: isWin ? '4등' : '낙첨',
+                prize: isWin ? 50000 : 0,
+                memo: 'QR코드 영수증 자동 스캔',
+                date: new Date().toISOString().slice(0, 10)
+            };
+
+            records.push(scannedRec);
+            saveRecords();
+            refreshAllViews();
+            closeQuickQrModal();
+            showToast(isWin ? 'QR 스캔 완료! 4등(50,000원) 당첨 내역이 반영되었습니다.' : 'QR 스캔 완료! 5,000원 구매 내역이 등록되었습니다.', '📷');
+        }
+    </script>
+</body>
+</html>
